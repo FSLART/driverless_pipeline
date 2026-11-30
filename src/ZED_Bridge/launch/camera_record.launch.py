@@ -24,13 +24,11 @@ def generate_launch_description():
     # Criar as pastas fisicamente se não existirem
     os.makedirs(daily_path, exist_ok=True)
     
-    bag_name = f"bag_{now.strftime('%Y-%m-%d_%H-%M-%S')}"
-    
-    full_uri = os.path.join(daily_path, bag_name)
+    # o recorder acrescenta um timestamp em cada /start_recording, por isso cada gravação tem a sua bag
+    bag_prefix = os.path.join(daily_path, "bag_")
 
     print(f"--- CONFIGURAÇÃO DE GRAVAÇÃO ---")
     print(f"Diretoria de destino: {daily_path}")
-    print(f"Nome da Bag: {bag_name}")
     print(f"--------------------------------")
 
     container = ComposableNodeContainer(
@@ -54,7 +52,7 @@ def generate_launch_description():
                 name='recorder',
                 parameters=[
                     recorder_config,       # Carrega os tópicos do YAML
-                    {'bag_name': full_uri} # SOBRESCREVE o local de gravação com o nosso caminho dinâmico
+                    {'bag_prefix': bag_prefix} # SOBRESCREVE o local de gravação com o nosso caminho dinâmico
                 ],
                 extra_arguments=[{'use_intra_process_comms': True}]
             )

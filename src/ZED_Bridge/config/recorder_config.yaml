@@ -8,7 +8,7 @@ recorder:
       
       # --- Tópicos Externos (Via Rede) ---
       - /mapping/cones
-      - /mapping/cones_markers
+      - /mapping/cone_markers
       - /slam/stats                 
       - /slam/pose                  
       - /slam/map/markers           

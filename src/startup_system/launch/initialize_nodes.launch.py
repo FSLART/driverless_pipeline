@@ -22,12 +22,11 @@ def generate_launch_description():
 
     os.makedirs(daily_path, exist_ok=True)
 
-    bag_name = f"bag_{now.strftime('%Y-%m-%d_%H-%M-%S')}"
-    full_uri = os.path.join(daily_path, bag_name)
+    # the recorder appends a timestamp on every /start_recording, so each ignition cycle gets its own bag
+    bag_prefix = os.path.join(daily_path, "bag_")
 
     print(f"--- CONFIGURAÇÃO DE GRAVAÇÃO ---")
     print(f"Diretoria de destino: {daily_path}")
-    print(f"Nome da Bag: {bag_name}")
     print(f"--------------------------------")
 
 
@@ -76,7 +75,7 @@ def generate_launch_description():
                 name='recorder',
                 parameters=[
                     recorder_config,
-                    {'storage.uri': full_uri}  
+                    {'bag_prefix': bag_prefix}
                 ],
                 extra_arguments=[{'use_intra_process_comms': True}]
             )

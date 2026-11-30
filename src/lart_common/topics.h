@@ -41,6 +41,7 @@
 #define TOPIC_DV_SLAM_STATS "/dv/slam_stats"
 #define TOPIC_DV_DYNAMICS1 "/dv/dynamics1"
 #define TOPIC_DV_DYNAMICS2 "/dv/dynamics2"
+#define TOPIC_DV_STATUS "/dv/status"
 #define TOPIC_CUBEMARS_POSITION_LOOP "/cubemars/position_loop"
 #define TOPIC_VCU_TORQUE_TARGET "/vcu/torque_target"
 #define TOPIC_VCU_RPM_TARGET "/vcu/rpm_target"
@@ -49,6 +50,7 @@
 
 // CAN Bridge
 #define TOPIC_CAN_ACU "/acu"
+#define TOPIC_CAN_ACU_MISSION_SELECT "/can/dbc/acu/mission_select"
 #define TOPIC_CAN_CUBEMARS_FEEDBACK "/cubemars/feedback"
 #define TOPIC_CAN_RES "/res"
 #define TOPIC_CAN_VCU_HV "/vcu/hv"
@@ -56,9 +58,9 @@
 #define TOPIC_CAN_VCU_RPM "/vcu/rpm"
 #define TOPIC_CAN_AQUTION_AQT1 "/aquisition/aqt1"
 #define TOPIC_CAN_AQUTION_AQT2 "/aquisition/aqt2"
-#define TOPIC_CAN_AQUTION_AQT3 "/aquisition/aqt3"
 #define TOPIC_CAN_AQUTION_AQT4 "/aquisition/aqt4"
 #define TOPIC_CAN_AQUTION_AQT7 "/aquisition/aqt7"
+#define TOPIC_CAN_ASF_SIGNALS "/asf"
 
 // Services
 #define SERVICE_STEERING_TIMESTAMP "/steering/last_timestamp"
