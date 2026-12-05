@@ -15,5 +15,5 @@ repositories:
     version: master
   pacsim:
     type: git
-    url: https://github.com/FSLART/PacSim/tree/master
+    url: https://github.com/FSLART/PacSim.git
     version: master
