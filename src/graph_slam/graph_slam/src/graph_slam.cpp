@@ -545,14 +545,32 @@ void GraphSLAM::compute_predicted_pose()
             new_pose_vertex->setEstimate(SE2(current_pose_[0], current_pose_[1], current_pose_[2]));
             optimizer_.addVertex(new_pose_vertex);
             ++this->new_poses_since_optimize_;
-            
-            EdgeSE2* odom_edge = new EdgeSE2();
-            odom_edge->setVertex(0, current_pose_vertex);
-            odom_edge->setVertex(1, new_pose_vertex);
-            odom_edge->setMeasurement(SE2(dx, dy, w * dt));
 
-            odom_edge->setInformation(Eigen::Matrix3d::Identity()*35);
-            this->optimizer_.addEdge(odom_edge);
+            //aresta dos sensores das rodas (translação dx, dy)
+            EdgeSE2* wheel_edge = new EdgeSE2();
+            wheel_edge->setVertex(0, current_pose_vertex);
+            wheel_edge->setVertex(1, new_pose_vertex);
+            wheel_edge->setMeasurement(SE2(dx, dy, 0.0));
+
+            Eigen::Matrix3d wheel_info = Eigen::Matrix3d::Zero();
+            wheel_info(0, 0) = 35.0;  //confiança em X
+            wheel_info(1, 1) = 35.0;  //confiança em Y
+            wheel_info(2, 2) = 1e-6;  //é quase zero confiança na rotação pelas rodas
+            wheel_edge->setInformation(wheel_info);
+            this->optimizer_.addEdge(wheel_edge);
+
+            //aresta da IMU (rotação w*dt)
+            EdgeSE2* imu_edge = new EdgeSE2();
+            imu_edge->setVertex(0, current_pose_vertex);
+            imu_edge->setVertex(1, new_pose_vertex);
+            imu_edge->setMeasurement(SE2(0.0, 0.0, w * dt));
+
+            Eigen::Matrix3d imu_info = Eigen::Matrix3d::Zero();
+            imu_info(0, 0) = 1e-6;  //é quase zero confiança em X pela IMU
+            imu_info(1, 1) = 1e-6;  //é quase zero confiança em Y pela IMU
+            imu_info(2, 2) = 100.0; //é alta confiança na rotação (yaw) da IMU
+            imu_edge->setInformation(imu_info);
+            this->optimizer_.addEdge(imu_edge);
         }
     }
 
